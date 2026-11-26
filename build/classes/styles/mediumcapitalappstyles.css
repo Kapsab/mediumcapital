@@ -1,0 +1,30 @@
+/*
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+*/
+/* 
+    Created on : 27-Apr-2017, 12:37:31
+    Author     : Chikumbi Bwalya
+*/
+
+.Button {
+    /*-fx-border-style: none;*/
+    /*-fx-background-color: rgb(0, 193, 193);
+    -fx-text-fill: rgb(255, 255, 255);*/
+    
+}
+.Button:hover {
+    /*-fx-border-style: solid;*/
+}
+.HBox {
+    
+}
+.root {
+    -fx-border-insets: 23;
+    -fx-border-radius: 8;
+    -fx-border-color: green;
+    -fx-border-style: solid;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(three-pass-box, rgba(100,100,100,1),24,0.5,0,0);
+}

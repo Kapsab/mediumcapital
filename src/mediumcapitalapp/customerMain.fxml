@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<SplitPane dividerPositions="0.1" orientation="VERTICAL" prefHeight="700.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="mediumcapitalapp.CustomerMainController">
+    <items>
+        <HBox alignment="CENTER_LEFT" prefHeight="60.0" spacing="10.0">
+            <children>
+                <Label fx:id="pageTitle" text="Customer form" textFill="DARKGREEN" HBox.hgrow="NEVER">
+                    <font>
+                        <Font name="Comic Sans MS" size="16" />
+                    </font>
+                    <HBox.margin>
+                        <Insets left="10.0" />
+                    </HBox.margin>
+                </Label>
+                <HBox alignment="CENTER_RIGHT" spacing="10.0" HBox.hgrow="ALWAYS">
+                    <children>
+                        <Button mnemonicParsing="true" onAction="#handleClientBtn" prefWidth="80.0" text="_New Client" />                          
+                        <Button mnemonicParsing="true" onAction="#handleStatementBtn" prefWidth="80.0" text="_Statement" />
+                        <Button fx:id="printBtn" mnemonicParsing="true" onAction="#handlePrintBtn" prefWidth="80.0" text="_Print Table" />
+                        <Button mnemonicParsing="true" onAction="#handleStartBtn" prefWidth="80.0" text="_Home" />
+                    </children>
+                    <padding>
+                        <Insets right="20.0" />
+                    </padding>
+                </HBox>
+            </children>
+        </HBox>
+        <TableView fx:id="clientsTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="nameCol" text="Name">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="clientName" />
+                    </cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="emailCol" text="Email">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="clientEmail" />
+                    </cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="plotCol" text="Plot number">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="clientPlot" />
+                    </cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="resCol" text="Residential Area">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="clientRes" />
+                    </cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="townCol" text="Town">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="clientTown" />
+                    </cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="phoneCol" text="Phone">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="clientPhone" />
+                    </cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="dateCol" text="Date Signed">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="clientDate" />
+                    </cellValueFactory>
+                </TableColumn>
+            </columns>
+            <items>
+                <FXCollections fx:factory="observableArrayList">
+                    <!--CustomerMainTableModel clientDate="" clientEmail="" clientName="" clientPhone="" clientPlot="" clientRes="" clientTown="" /-->
+                </FXCollections>
+            </items>
+        </TableView>
+    </items>
+</SplitPane>
